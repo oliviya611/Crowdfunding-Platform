@@ -1,79 +1,103 @@
-# Student Innovation Crowdfunding Platform
+# 🎓 StudentFund – Student Innovation Crowdfunding Platform
 
-A runnable MERN + Python FastAPI starter implementation with three roles:
-- Creator (student)
-- Contributor (fund provider)
-- Administrator
+StudentFund is a web platform designed to help students bring their innovative ideas to life by connecting them with people willing to support their projects financially.
 
-## Requirements
-- Node.js 18+
-- Python 3.10+
-- MongoDB Atlas or local MongoDB
+Many students have creative ideas and prototypes but lack the financial resources to develop them. StudentFund aims to bridge this gap by providing a space where students can showcase their projects, raise funds, connect with supporters, and track their progress.
 
-## 1. Configure MongoDB
-Create a MongoDB database and copy its connection string. In `backend/.env`, set `MONGO_URI`.
-Never commit `.env` files or share database credentials.
+## ✨ Features
 
-## 2. Start the backend
-```bash
-cd backend
-copy .env.example .env
-npm install
-npm run dev
+### 👩‍💻 For Project Creators
+- Create and submit projects for admin approval.
+- Manage project details, funding goals, deadlines, and descriptions.
+- Track funds received and project progress.
+- Post project updates.
+- Interact with contributors through comments and discussions.
+- View funding analytics and notifications.
+
+### 💰 For Contributors
+- Explore and discover student projects.
+- Search and filter projects based on categories.
+- Support projects and track contributions.
+- View project updates and participate in discussions.
+- Receive personalized project recommendations using Machine Learning.
+- Submit feedback on supported projects.
+
+### 🛡️ For Administrators
+- Review and approve or reject project submissions.
+- Monitor platform activity.
+- View platform analytics.
+- Manage project-related activities and notifications.
+
+## 🤖 Machine Learning
+
+StudentFund includes a Machine Learning-based recommendation system that helps contributors discover projects relevant to their interests.
+
+- **TF-IDF:** Converts project descriptions and relevant text into numerical representations.
+- **Cosine Similarity:** Compares textual similarity to recommend relevant projects.
+
+The recommendation service is built using Python, FastAPI and Scikit-learn.
+
+## 🛠️ Tech Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, Bootstrap |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Authentication | JWT, bcrypt |
+| Machine Learning | Python, FastAPI, Pandas, NumPy, Scikit-learn |
+| Visualization | Recharts |
+| API Communication | REST APIs |
+| QR Code | QR-based contribution access |
+
+## 🏗️ Architecture
+
+The platform follows a full-stack architecture:
+
+- **Frontend:** Provides interfaces and dashboards for creators, contributors and administrators.
+- **Backend:** Handles authentication, project management, contributions, notifications and API requests.
+- **Database:** Stores users, projects, contributions, feedback, updates and other platform data.
+- **ML Service:** Generates project recommendations based on textual similarity.
+
+## 📁 Project Structure
+
+```text
+Student-Innovation-Crowdfunding/
+│
+├── backend/
+│   ├── config/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   └── server.js
+│
+├── frontend/
+│   └── src/
+│       ├── context/
+│       ├── services/
+│       ├── App.jsx
+│       └── style.css
+│
+├── ml-service/
+│   ├── main.py
+│   └── requirements.txt
+│
+├── .gitignore
+└── README.md
 ```
-On macOS/Linux use `cp .env.example .env` instead of `copy`.
-Backend: http://localhost:5000
-Health check: http://localhost:5000/api/health
 
-## 3. Start the frontend (new terminal)
-```bash
-cd frontend
-copy .env.example .env
-npm install
-npm run dev
-```
-Frontend: http://localhost:5173
+## 🌱 Future Improvements
 
-## 4. Start the ML service (new terminal)
-```bash
-cd ml-service
-py -m venv venv
-venv\Scripts\activate
-pip install -r requirements.txt
-copy .env.example .env
-python -m uvicorn main:app --reload --port 8000
-```
-On macOS/Linux activate with `source venv/bin/activate`.
-ML docs: http://127.0.0.1:8000/docs
+- Integration of a real payment gateway.
+- Enhanced recommendation algorithms.
+- Improved project verification and transparency.
+- More advanced funding and engagement analytics.
 
-Keep all three terminals running.
+## 💡 Our Goal
 
-## First administrator
-Register a user normally. To make that account an administrator for local development, use MongoDB Compass/Atlas:
-1. Open the `users` collection.
-2. Find the user by email.
-3. Change `role` to `admin`.
-4. Log out and log in again.
+We built StudentFund with the idea that a lack of funding shouldn't stop a student from exploring an innovative idea. By connecting student innovators with supporters, we hope to make it easier for ideas to grow into meaningful projects.
 
-Do not expose a public admin-registration option.
+---
 
-## Implemented MVP
-- JWT login and registration with bcrypt password hashing
-- Role-based Creator, Contributor and Admin navigation
-- Creator project submission and project status management
-- Admin project approval/rejection
-- Contributor explore/search/filter and project details
-- Contribution records and funding progress (development demo mode)
-- Project comments and creator replies
-- Creator project updates
-- Contributor feedback and creator responses
-- In-app notifications
-- ML recommendation, risk scoring and funding analytics endpoints
-- MongoDB models with references and timestamps
-
-## Payment note
-The contribution endpoint is explicitly a **development simulation**. It must not be used to collect real money.
-To accept real payments, configure Razorpay test/live credentials, create orders on the backend, verify Razorpay signatures/webhooks on the backend, and only then mark a contribution successful. Never store card numbers or CVVs.
-
-## Important
-This is a complete runnable educational MVP, not a production financial platform. Before public deployment add email verification, password reset, secure file/object storage, audit logs, stronger rate limits, payment gateway verification, moderation/reporting workflows, automated tests, and deployment secrets management.
+**StudentFund – Supporting ideas, empowering innovation.** 🎓
